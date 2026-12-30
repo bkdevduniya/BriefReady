@@ -28,7 +28,7 @@ llm:
     cerebras: "${CEREBRAS_API_KEY}"
     huggingface: "${HF_TOKEN}"
   model: "${LLM_MODEL:-gemma3}"
-  timeout_ms: "${LLM_TIMEOUT_MS:-60000}"
+  timeout_ms: "${LLM_TIMEOUT_MS:-120000}"
   json_mode: "${LLM_JSON_MODE:-false}"
 
 requests:

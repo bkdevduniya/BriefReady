@@ -22,3 +22,23 @@ Thumbs.db
 /docs/
 /examples/
 /evaluation/
+prompt.txt
+BriefReady_Round1_Plan.tex
+BriefReady_Problem_Statement.docx.pdf
+1785844962-software-requirements-specification
+/.github/
+
+# Local planning, reference and evaluation material
+/Project_plan.pdf
+/BriefReady_Problem_Statement.docx.tex
+/brief.txt
+/AGENTS.md
+/README.md
+/LLM server/README.md
+/tests/
+*.test.ts
+*.test.tsx
+*.spec.ts
+*.spec.tsx
+/eslint.config.mjs
+
