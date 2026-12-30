@@ -1,0 +1,294 @@
+{
+  "project": "BriefReady",
+  "version": "1.0.0",
+  "description": "Structured extraction schema defining the categorized fields and components BriefReady looks for inside an informal client project request, along with verification statuses, quote grounding, and why each field matters.",
+  "allowed_statuses": [
+    {
+      "status": "Confirmed",
+      "description": "Explicitly stated in the client message with an exact, verifiable substring quote."
+    },
+    {
+      "status": "Unclear",
+      "description": "Mentioned using vague, subjective, or unmeasurable wording (e.g., 'modern', 'ASAP', 'flexible') requiring client clarification."
+    },
+    {
+      "status": "Missing",
+      "description": "Not mentioned anywhere in the client message; defaults strictly to 'To be confirmed'."
+    }
+  ],
+  "categories": [
+    {
+      "category_id": "core_scope_and_deliverables",
+      "category_name": "Core Scope & Deliverables",
+      "description": "Identifies what is actually being built or delivered, its size, and its functional boundaries.",
+      "fields": [
+        {
+          "field_id": "deliverable_type",
+          "name": "Deliverable Type",
+          "description": "The primary artifact the client wants built (e.g., marketing website, web app, logo, content pack).",
+          "why_required": "Sets the foundational project type and prevents misinterpreting the core request.",
+          "how_it_helps": "Ensures the builder quotes and plans for the right category of work from the start."
+        },
+        {
+          "field_id": "page_or_screen_count",
+          "name": "Pages / Screens / Volume",
+          "description": "The explicit number of pages, views, screens, or discrete items expected.",
+          "why_required": "Saying 'website' does not specify whether it is a 1-page landing site or a 15-page portal.",
+          "how_it_helps": "Prevents guessing site size and directly protects pricing and timeline estimates."
+        },
+        {
+          "field_id": "core_features_and_flows",
+          "name": "Core Features & User Flows",
+          "description": "Specific functional capabilities such as contact forms, menus, online ordering, CMS, or authentication.",
+          "why_required": "Features drive the majority of development effort and technical complexity.",
+          "how_it_helps": "Prevents omitting essential flows or over-building features the client never requested."
+        },
+        {
+          "field_id": "out_of_scope_boundaries",
+          "name": "Explicit Exclusions (Out of Scope)",
+          "description": "Anything the client explicitly states is not needed in this phase.",
+          "why_required": "Unstated boundaries invite feature creep once work begins.",
+          "how_it_helps": "Protects both parties from unpaid out-of-scope additions during delivery."
+        }
+      ]
+    },
+    {
+      "category_id": "content_and_asset_ownership",
+      "category_name": "Content & Asset Ownership",
+      "description": "Clarifies what information goes into the deliverable and who is responsible for supplying it.",
+      "fields": [
+        {
+          "field_id": "content_requirements",
+          "name": "Required Content & Data",
+          "description": "Specific text, menus, contact details, product catalogs, or media that must appear in the deliverable.",
+          "why_required": "Layout and database structure depend on what content actually needs to be displayed.",
+          "how_it_helps": "Keeps design and development aligned with the client's real-world material."
+        },
+        {
+          "field_id": "content_owner",
+          "name": "Content & Asset Owner",
+          "description": "Who is responsible for providing copy, photography, logos, brand guidelines, or data files.",
+          "why_required": "Projects frequently stall when the builder assumes the client has assets ready and vice versa.",
+          "how_it_helps": "Prevents launch delays and clarifies whether copywriting/sourcing should be billed separately."
+        }
+      ]
+    },
+    {
+      "category_id": "design_and_usability",
+      "category_name": "Design, Style & Usability",
+      "description": "Captures subjective aesthetic expectations and user experience goals that are prone to misinterpretation.",
+      "fields": [
+        {
+          "field_id": "visual_style",
+          "name": "Visual Style & Brand Direction",
+          "description": "References to look-and-feel, colors, tone, or subjective adjectives (e.g., 'modern', 'minimal', 'clean').",
+          "why_required": "Subjective adjectives are impossible to test and mean different things to different people.",
+          "how_it_helps": "Flags vague style words early so the builder can ask for 1–2 concrete reference examples."
+        },
+        {
+          "field_id": "usability_and_accessibility",
+          "name": "Usability & Target Audience Expectations",
+          "description": "Statements about who will use the product and how easy or accessible it must be (e.g., 'easy for customers to use').",
+          "why_required": "Broad usability claims are not measurable acceptance criteria.",
+          "how_it_helps": "Prompts clarification on device targets (mobile-first), target users, and accessibility needs."
+        },
+        {
+          "field_id": "reference_examples",
+          "name": "Reference Examples / Inspiration",
+          "description": "Links, competitor sites, or existing products the client cites as benchmarks.",
+          "why_required": "Concrete examples reduce interpretation gaps far better than descriptive adjectives.",
+          "how_it_helps": "Quickly aligns visual and functional expectations before design work starts."
+        }
+      ]
+    },
+    {
+      "category_id": "timeline_and_budget",
+      "category_name": "Timeline, Urgency & Budget",
+      "description": "Extracts scheduling commitments, urgency cues, and financial constraints.",
+      "fields": [
+        {
+          "field_id": "target_deadline",
+          "name": "Target Deadline / Launch Date",
+          "description": "Specific calendar dates, milestones, or urgency words (e.g., 'ASAP', 'quickly', 'next month').",
+          "why_required": "Vague urgency like 'quickly' could mean 48 hours or 4 weeks.",
+          "how_it_helps": "Prevents inventing unrealistic deadlines and flags urgent timelines that may carry rush fees."
+        },
+        {
+          "field_id": "budget_range",
+          "name": "Budget / Ceiling",
+          "description": "Stated financial range, fixed cap, or vague terms like 'flexible' or 'reasonable'.",
+          "why_required": "Scope must be sized realistically to match what the client is willing to spend.",
+          "how_it_helps": "Avoids spending time quoting solutions far outside the client's price expectations."
+        }
+      ]
+    },
+    {
+      "category_id": "constraints_and_technical",
+      "category_name": "Technical & Operational Constraints",
+      "description": "Captures platform, hosting, integration, and compliance requirements.",
+      "fields": [
+        {
+          "field_id": "tech_stack_or_platform",
+          "name": "Platform / Tech Preferences",
+          "description": "Required tools, CMS, frameworks, or no-code platforms (e.g., Webflow, WordPress, Next.js, Shopify).",
+          "why_required": "Choosing the wrong platform can invalidate maintainability for the client.",
+          "how_it_helps": "Ensures architectural compatibility and accurate effort estimation."
+        },
+        {
+          "field_id": "integrations_and_hosting",
+          "name": "Integrations, Domain & Hosting",
+          "description": "Third-party services (payments, maps, email) or ownership of domains and hosting accounts.",
+          "why_required": "External accounts, API keys, and subscriptions introduce setup overhead and cost.",
+          "how_it_helps": "Prevents last-minute launch blockers around credentials and third-party fees."
+        }
+      ]
+    },
+    {
+      "category_id": "governance_and_completion",
+      "category_name": "Definition of Done & Governance",
+      "description": "Defines how the project is approved, launched, and closed out.",
+      "fields": [
+        {
+          "field_id": "definition_of_done",
+          "name": "Definition of Done (Acceptance Criteria)",
+          "description": "Measurable conditions that confirm the work is complete (e.g., launch checklist, responsive QA, handoff).",
+          "why_required": "Without clear completion criteria, projects drift indefinitely.",
+          "how_it_helps": "Provides an objective finish line for both freelancer and client."
+        },
+        {
+          "field_id": "revision_policy",
+          "name": "Revision Rounds",
+          "description": "The number of feedback/revision cycles included in the project.",
+          "why_required": "Unbounded revisions are one of the largest drivers of unpaid rework.",
+          "how_it_helps": "Sets polite, upfront expectations around feedback cycles before work begins."
+        },
+        {
+          "field_id": "decision_maker_approver",
+          "name": "Final Approver / Decision Maker",
+          "description": "The specific person or role authorized to give final sign-off.",
+          "why_required": "Late feedback from uninvolved stakeholders causes costly restarts.",
+          "how_it_helps": "Streamlines approvals and reduces conflicting feedback during review."
+        }
+      ]
+    },
+    {
+      "category_id": "grounding_and_risk_metadata",
+      "category_name": "Grounding & Ambiguity Metadata (System-Generated)",
+      "description": "Internal verification components generated by BriefReady's hybrid pipeline to prevent hallucination.",
+      "fields": [
+        {
+          "field_id": "source_quote_span",
+          "name": "Verbatim Source Quote & Span",
+          "description": "Exact substring copied from the pasted client message (with character start/end offsets).",
+          "why_required": "Enforces zero-hallucination verification—no item can be 'Confirmed' without proof in the text.",
+          "how_it_helps": "Lets the user visually verify findings side-by-side against the client's exact words."
+        },
+        {
+          "field_id": "flagged_vague_terms",
+          "name": "Flagged Vague Terms",
+          "description": "Specific subjective words detected by the deterministic linter (e.g., 'modern', 'simple', 'ASAP', 'flexible').",
+          "why_required": "Highlights hidden ambiguity even when no LLM API is enabled.",
+          "how_it_helps": "Gives builders immediate talking points to turn fuzzy adjectives into concrete specs."
+        },
+        {
+          "field_id": "prioritized_questions",
+          "name": "Impact-Ranked Client Questions",
+          "description": "Short, copy-ready list (capped at 5–7) ordered by scope, cost, and timeline risk.",
+          "why_required": "Long questionnaires overwhelm non-technical SMB clients and stall replies.",
+          "how_it_helps": "Enables one-click copy to email or chat so freelancers get fast, actionable answers."
+        }
+      ]
+    },
+    {
+      "category_id": "problem_and_users",
+      "category_name": "Problem, Outcomes & Users",
+      "description": "Captures why the project exists, who it serves, and the jobs and workflows it supports.",
+      "fields": [
+        {
+          "field_id": "project_objective_and_outcomes",
+          "name": "Project Objective & Outcomes",
+          "description": "Problem to solve and intended business or user outcome.",
+          "why_required": "A deliverable without its intended outcome can solve the wrong problem.",
+          "how_it_helps": "Connects project scope to an outcome that can be reviewed."
+        },
+        {
+          "field_id": "target_users_and_roles",
+          "name": "Target Users & Roles",
+          "description": "Primary users, user groups, and any role differences.",
+          "why_required": "Different users can need different workflows, permissions, and content.",
+          "how_it_helps": "Supports appropriate screens, access, and acceptance checks."
+        },
+        {
+          "field_id": "user_journeys_and_use_cases",
+          "name": "User Journeys & Use Cases",
+          "description": "Tasks users need to complete from entry through outcome.",
+          "why_required": "A feature list can omit the end-to-end flow users rely on.",
+          "how_it_helps": "Makes functional scope and edge cases easier to clarify."
+        }
+      ]
+    },
+    {
+      "category_id": "quality_and_data",
+      "category_name": "Quality, Data & Compliance",
+      "description": "Captures non-functional quality, information handling, and operational requirements.",
+      "fields": [
+        {
+          "field_id": "quality_and_performance_requirements",
+          "name": "Quality & Performance Requirements",
+          "description": "Measurable response time, availability, reliability, compatibility, and scale expectations.",
+          "why_required": "Qualities described only as fast or reliable cannot be verified.",
+          "how_it_helps": "Turns quality expectations into testable constraints."
+        },
+        {
+          "field_id": "security_privacy_and_data",
+          "name": "Security, Privacy & Data",
+          "description": "Sensitive data, access controls, retention, privacy, regulatory, and security constraints.",
+          "why_required": "Data and threat decisions affect architecture and delivery risk.",
+          "how_it_helps": "Surfaces security and privacy questions before implementation."
+        },
+        {
+          "field_id": "accessibility_requirements",
+          "name": "Accessibility Requirements",
+          "description": "Accessibility standards, assistive technology, and inclusive interaction requirements.",
+          "why_required": "Accessibility is costly to retrofit and is not implied by generic usability language.",
+          "how_it_helps": "Makes accessibility review and acceptance expectations explicit."
+        }
+      ]
+    },
+    {
+      "category_id": "delivery_and_operations",
+      "category_name": "Delivery, Responsibilities & Operations",
+      "description": "Captures planning, dependencies, responsibilities, and post-launch ownership.",
+      "fields": [
+        {
+          "field_id": "milestones_and_delivery_plan",
+          "name": "Milestones & Delivery Plan",
+          "description": "Review gates, intermediate deliverables, and target dates beyond the final deadline.",
+          "why_required": "A final date alone may hide important approvals and dependencies.",
+          "how_it_helps": "Provides a shared sequence for delivery and client feedback."
+        },
+        {
+          "field_id": "dependencies_and_risks",
+          "name": "Dependencies, Assumptions & Risks",
+          "description": "External approvals, accounts, materials, vendors, and known project risks.",
+          "why_required": "Unstated dependencies can block work or shift timelines.",
+          "how_it_helps": "Makes blockers and unresolved assumptions visible without treating them as facts."
+        },
+        {
+          "field_id": "client_and_developer_responsibilities",
+          "name": "Client & Developer Responsibilities",
+          "description": "Who supplies information, completes tasks, reviews work, and operates services.",
+          "why_required": "Ambiguous ownership causes delays and missed handoffs.",
+          "how_it_helps": "Clarifies action owners throughout the project."
+        },
+        {
+          "field_id": "maintenance_and_post_launch_support",
+          "name": "Maintenance & Post-Launch Support",
+          "description": "Hosting operation, support window, maintenance, training, and handoff after launch.",
+          "why_required": "Launch does not define who maintains or supports the result afterward.",
+          "how_it_helps": "Makes the post-delivery boundary and ongoing costs clear."
+        }
+      ]
+    }
+  ]
+}

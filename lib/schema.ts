@@ -1,0 +1,6 @@
+import { z } from 'zod';
+export const EvidenceSchema=z.object({quote:z.string().min(1),start:z.number().int().nonnegative(),end:z.number().int().positive()});
+export const RequirementSchema=z.object({id:z.string(),fieldId:z.string(),categoryId:z.string(),category:z.string(),title:z.string(),description:z.string(),status:z.enum(['confirmed','unclear','missing']),evidence:EvidenceSchema.nullable(),evidenceSpans:z.array(EvidenceSchema),importance:z.enum(['high','medium','low']),confidence:z.number().min(0).max(1),source:z.enum(['client_request','domain_template']),draftValue:z.string(),userModified:z.boolean(),whyRequired:z.string(),howItHelps:z.string()});
+export const AnalysisSchema=z.object({schemaVersion:z.literal('1.0'),domain:z.string(),mode:z.enum(['local','hybrid']),requirements:z.array(RequirementSchema),vagueTerms:z.array(z.object({term:z.string(),quote:z.string(),start:z.number(),end:z.number()})),questions:z.array(z.object({fieldId:z.string(),text:z.string(),category:z.string(),impact:z.enum(['high','medium','low'])})),createdAt:z.string()});
+export type Requirement=z.infer<typeof RequirementSchema>; export type Analysis=z.infer<typeof AnalysisSchema>;
+export function verifyEvidence(text:string, quote:string, start:number,end:number){return start>=0&&end<=text.length&&end>start&&text.slice(start,end)===quote;}

@@ -1,0 +1,1 @@
+import './globals.css'; export const metadata={title:'BriefReady — project scope, made clear',description:'Turn a client message into an evidence-grounded, editable project brief.'}; export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>}

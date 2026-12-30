@@ -1,0 +1,35 @@
+# Runtime secrets belong in .env or the hosting platform's secret store.
+# Replace these environment references through your deployment environment.
+server:
+  host: "${SERVER_HOST:-0.0.0.0}"
+  port: "${PORT:-8787}"
+  cors:
+    allow_origin: "*"
+  authentication:
+    enabled: false
+
+llm:
+  # Pick: ollama, anthropic, gemini, openai, groq, openrouter,
+  # together, fireworks, deepseek, mistral, cerebras, huggingface,
+  # lmstudio, vllm, llamacpp, localai, or openai-compatible.
+  provider: "${LLM_PROVIDER:-ollama}"
+  base_url: "${LLM_BASE_URL}"
+  # Generic key or provider-specific env vars (for example GEMINI_API_KEY).
+  api_key: "${LLM_API_KEY}"
+  provider_key_env:
+    anthropic: "${ANTHROPIC_API_KEY}"
+    gemini: "${GEMINI_API_KEY}"
+    groq: "${GROQ_API_KEY}"
+    openrouter: "${OPENROUTER_API_KEY}"
+    together: "${TOGETHER_API_KEY}"
+    fireworks: "${FIREWORKS_API_KEY}"
+    deepseek: "${DEEPSEEK_API_KEY}"
+    mistral: "${MISTRAL_API_KEY}"
+    cerebras: "${CEREBRAS_API_KEY}"
+    huggingface: "${HF_TOKEN}"
+  model: "${LLM_MODEL:-gemma3}"
+  timeout_ms: "${LLM_TIMEOUT_MS:-60000}"
+  json_mode: "${LLM_JSON_MODE:-false}"
+
+requests:
+  max_body_bytes: "${MAX_BODY_BYTES:-2000000}"
