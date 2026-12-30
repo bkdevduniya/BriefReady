@@ -1,0 +1,317 @@
+\documentclass[11pt,a4paper]{article}
+
+% ==============================================================================
+% BriefReady — Round 2 Updated Plan (Overleaf / pdflatex Ready)
+% Updated from the Round 1 plan; compile twice for the contents.
+% Author: Bhoodev Meena (Solo Participant)
+% Compile with: pdflatex BriefReady_Round2_Updated_Plan.tex (run twice for TOC)
+% ==============================================================================
+
+\usepackage[a4paper, left=19mm, right=19mm, top=20mm, bottom=20mm, headheight=14pt, headsep=9pt, footskip=18pt]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta, positioning}
+
+% --- High-Contrast Professional Palette (Bold Black Hierarchy) ---
+\definecolor{navy}{HTML}{000000}
+\definecolor{slate}{HTML}{334155}
+\definecolor{lightgray}{HTML}{F3F4F6}
+\definecolor{bordergray}{HTML}{9CA3AF}
+\definecolor{okgreen}{HTML}{14532D}
+\definecolor{warnamber}{HTML}{78350F}
+\definecolor{missred}{HTML}{7F1D1D}
+
+% --- Hyperlinks (Pure Black for Clean Print Look) ---
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=black,
+  citecolor=black,
+  pdftitle={BriefReady - Round 2 Updated Plan},
+  pdfauthor={Bhoodev Meena}
+}
+
+% --- Show Top-Level Sections Only in TOC (keeps Cover on Page 1) ---
+\setcounter{tocdepth}{1}
+
+% --- Header & Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{slate}\textbf{\color{black}BriefReady} \;|\; Round 2 Updated Plan}
+\fancyhead[R]{\small\color{black}\textbf{Bhoodev Meena}}
+\fancyfoot[L]{\small\color{slate}Evidence-First Project Scoping Plan}
+\fancyfoot[R]{\small\color{slate}Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{bordergray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{bordergray}\leaders\hrule height \footrulewidth\hfill}}
+
+% --- Bold Black, Clearly Differentiated Section Headings ---
+\titleformat{\section}
+  {\Large\bfseries\color{black}}
+  {\thesection.}{0.55em}{}
+  [\vspace{2pt}{\color{black}\hrule height 1.2pt}]
+\titleformat{\subsection}
+  {\large\bfseries\color{black}}
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{4pt}
+
+% --- Compact, Readable Spacing ---
+\setlist[itemize]{itemsep=3pt, topsep=4pt, parsep=0pt, leftmargin=1.4em}
+\setlist[enumerate]{itemsep=3pt, topsep=4pt, parsep=0pt, leftmargin=1.6em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.06}
+\renewcommand{\arraystretch}{1.2}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+% --- Simple Status Macros ---
+\newcommand{\confirmed}{\textbf{\textcolor{okgreen}{Confirmed}}}
+\newcommand{\unclear}{\textbf{\textcolor{warnamber}{Unclear}}}
+\newcommand{\missing}{\textbf{\textcolor{missred}{Missing}}}
+\newcommand{\tbc}{\texttt{To be confirmed}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\color{black}\rule{\textwidth}{2.4pt}}\par
+\vspace{10pt}
+{\small\bfseries ROUND 2 SUBMISSION \quad\textbullet\quad THE BUILD}\par
+\vspace{8pt}
+{\Huge\bfseries BriefReady}\par
+{\large Updated Project Plan and Build Report}\par
+\vspace{8pt}
+\begin{tabular}{@{}>{\bfseries}r l@{}}
+Participant: & Bhoodev Meena \\
+Team: & Eklavaya06 \\
+Entry type: & Individual entry \\
+Version: & Round 2 \\
+\end{tabular}
+\end{center}
+\noindent\textbf{Project:} \url{https://brief-ready-seven-theta.vercel.app/}\par
+\noindent\textbf{Repository:} \url{https://github.com/bkdevduniya/BriefReady}\par
+\vspace{5pt}
+\noindent\fcolorbox{black}{lightgray}{%
+\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+\vspace{3pt}
+\textbf{Executive Summary}\par
+BriefReady turns an informal client request into an editable brief with source-linked requirements, explicit gaps and client questions. The browser performs the initial review. Optional model calls generate questions or customized LaTeX after the user chooses those actions.
+\vspace{3pt}
+}}
+\vspace{8pt}
+\tableofcontents
+\clearpage
+
+\section{Problem Definition and Real-World Evidence}
+
+\textit{Evidence carried forward from the Round 1 plan. The cited studies describe the problem context; they are not measurements of BriefReady's impact.}
+
+\subsection{What Goes Wrong Today}
+Most freelance and small-team projects start with a brief chat message or email written by a busy, non-technical client. These messages rarely define what is needed to quote or build accurately. Consider the example from the problem statement: \textbf{``Build a modern website quickly.''}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{} l l X X @{}}
+  \toprule
+  \textbf{Element} & \textbf{Status} & \textbf{Why It Is a Problem} & \textbf{Risk of Guessing} \\
+  \midrule
+  ``website'' & \confirmed & Names the deliverable, not its type or size. & Assumes a 5-page marketing site unasked. \\
+  ``modern'' & \unclear & Subjective style word; impossible to test. & Picks a visual direction the client dislikes. \\
+  ``quickly'' & \unclear & No date; could mean 48 hours or 4 weeks. & Invents an unrealistic delivery deadline. \\
+  Pages / features & \missing & No sitemap, forms, CMS, or flows stated. & Omits or over-builds core functionality. \\
+  Content owner & \missing & Unclear who supplies copy, photos, logo. & Delays launch waiting for missing assets. \\
+  Definition of done & \missing & No revision limit, launch check, or approver. & Triggers endless unpaid revision rounds. \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Why This Is a Real, Measurable Problem}
+Published industry surveys confirm that unclear upfront requirements are a leading driver of project failure, wasted budgets, and unpaid work worldwide:
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  xbar,
+  width=0.86\textwidth,
+  height=4.35cm,
+  bar width=8pt,
+  xlabel={Percentage of respondents agreeing (\%)},
+  symbolic y coords={Clear language, Clear direction, Good briefs},
+  ytick=data,
+  xmin=0, xmax=100,
+  enlarge y limits=0.38,
+  legend style={
+    at={(0.5,-0.34)},
+    anchor=north,
+    legend columns=2,
+    draw=none,
+    font=\small,
+    /tikz/every even column/.append style={column sep=16pt}
+  },
+  legend image code/.code={
+    \draw[#1, draw=none] (0cm,-0.08cm) rectangle (0.34cm,0.14cm);
+  },
+  nodes near coords,
+  nodes near coords align={horizontal},
+  every node near coord/.append style={font=\footnotesize\bfseries},
+  tick label style={font=\small},
+  label style={font=\small},
+  grid=major,
+  major grid style={dashed, bordergray}
+]
+  \addplot[fill=black!45, draw=none] coordinates {(7,Clear language) (5,Clear direction) (10,Good briefs)};
+  \addplot[fill=black, draw=none] coordinates {(83,Clear language) (78,Clear direction) (80,Good briefs)};
+  \legend{Agencies / Builders agree, Clients / Marketers agree}
+\end{axis}
+\end{tikzpicture}
+\par\vspace{3pt}
+{\footnotesize\color{slate}\textit{Figure 1.} The brief perception gap (BetterBriefs Global Report, 2021; $n = 1{,}731$, 70 countries). Clients think their briefs are clear; builders strongly disagree. The study estimates \textbf{33\%} of marketing budgets are wasted due to poor briefs.}
+\end{center}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{} >{\bfseries}l c X @{}}
+  \toprule
+  Source (Year) & Key Metric & What It Shows \\
+  \midrule
+  PMI Pulse (2018) & 52\% & Projects experiencing scope creep within 12 months ($n = 5{,}402$). \\
+  PMI Requirements (2014) & 47\% / 37\% & Failed projects missing goals (47\%) or failing primarily (37\%) from poor requirements ($n = 2{,}066$). \\
+  Ignition Agency Report (2025) & 57\% / 78\% & Agencies losing \$1K--\$5K/mo to unbilled creep; 78\% rarely bill out-of-scope work ($n = 273$). \\
+  Boehm \& Basili (2001) & $5\times$--$100\times$ & Higher cost to fix a defect after delivery vs.\ at requirements stage ($\approx 5\times$ for small sites). \\
+  Upwork (2023) & 64M / \$1.27T & U.S.\ freelancers (38\% of workforce), heavily in knowledge work facing informal briefs. \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Why Existing Tools Fall Short}
+\begin{itemize}
+  \item \textbf{Manual checklists:} Easy to skip under deadline pressure and inconsistent across projects.
+  \item \textbf{Heavy PM / onboarding tools:} Require accounts and long forms that slow down small leads.
+  \item \textbf{Generic AI chatbots:} Research shows LLMs can recognize ambiguity when explicitly audited, yet default to \textit{silent assumptions} when drafting normal responses (Su \& Cardie, Cornell; Wu \& Fard, 2024).
+\end{itemize}
+
+
+% ==============================================================================
+% PAGE 3: SECTIONS 2 & 3 — TARGET USERS, SCOPE & RESEARCH
+% ==============================================================================
+\section{Target Users, Scope, and Workflow}
+\subsection{Users and Setting}
+The primary users are freelancers and small studios reviewing a request before estimating or starting work. Clients benefit from a short list of questions about decisions they have not yet made. Developers and reviewers can inspect the original wording behind a draft field.
+\subsection{Delivered Scope}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{} X X @{}}
+\toprule
+\textbf{Available in the build} & \textbf{Outside the current scope} \\
+\midrule
+Paste one request; review grouped fields and source citations. & Automatic message ingestion and CRM synchronization. \\
+Edit statuses and draft values; flag vague terms. & Binding contracts, automated pricing and project tracking. \\
+Copy questions, export briefs and reopen local drafts. & Shared workspaces and cross-device draft synchronization. \\
+Optionally request model-generated questions or LaTeX. & Automatic sending of client messages. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\subsection{End-to-End Workflow}
+\begin{enumerate}
+\item Paste the original client request and select Review request.
+\item Inspect the brief and original source side by side. Select a citation to highlight its matching passage.
+\item Edit field values and statuses. Review the open questions or generate questions through the configured endpoint.
+\item Copy questions in Markdown, Email or Chat format. Export the brief or reopen a saved draft in the same browser.
+\end{enumerate}
+
+\section{What You Built}
+\subsection{Completed Features}
+\begin{itemize}
+\item Browser-based request analysis and editable, grouped requirement fields.
+\item Confirmed, Unclear and Missing status labels, source citations and vague-term flags.
+\item Local impact-ranked questions, editable question text and copy presets.
+\item Saved briefs in browser storage and guided tours for review and setup.
+\item Markdown, TXT, print-to-PDF and compiler-specific LaTeX exports.
+\item Optional LLM questions and customized LaTeX through a separate endpoint.
+\item Elapsed-time dialogs and a five-minute browser wait limit for model requests.
+\end{itemize}
+\subsection{Technology and Implementation Details}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{} >{\bfseries}p{3cm} X @{}}
+\toprule
+Layer & Implementation \\
+\midrule
+Interface & Next.js, React, TypeScript, CSS and Lucide icons. \\
+Analysis & JSON extraction checklist, phrase rules and vague-term detection. Source offsets identify the cited text. \\
+Validation & Zod schemas describe analysis data. The UI checks returned question IDs against unresolved fields. \\
+Storage & Browser \texttt{localStorage} retains drafts and endpoint URLs. \\
+Exports & Local LaTeX generation for pdfLaTeX, XeLaTeX and LuaLaTeX, plus Markdown, TXT and browser printing. \\
+Optional AI & A Node.js service adapts requests to Ollama, Anthropic, Gemini and OpenAI-compatible providers. Model selection and provider credentials are configured on the server. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\subsection{Architecture and Technical Decisions}
+The browser runs the initial analyzer and displays the review. The user can request questions or customized LaTeX through a configured endpoint. The service sends task instructions and project data to the selected model and returns the result in the BriefReady response format. Local review and default LaTeX export do not require the service.
+
+\section{Research, Evaluation, and Changes}
+\subsection{Evidence Available}
+The recorded smoke benchmark contains 10 authored synthetic requests. It found 27 of 31 expected phrase assertions and verified all returned evidence spans against the source text. The result measures behavior on that fixture, not real-world extraction accuracy. Independent field labels, question-quality ratings and a completed interview study are not available in the current evidence.
+\subsection{What Changed from Round 1}
+\begin{itemize}
+\item The plan proposed optional model-assisted extraction. The build keeps extraction local and uses the optional model for questions and customized LaTeX, so initial review works without provider configuration.
+\item The plan described no storage of pasted requests. Local browser storage now lets users reopen drafts.
+\item CSS and Lucide icons replace the proposed Tailwind styling. The split review and contextual tours help users find citations and export controls.
+\item The planned interview study and independently annotated corpus remain future validation work.
+\end{itemize}
+\subsection{Known Limitations}
+Extraction relies on English-oriented rules. Domain-specific field filtering is incomplete, so some fields may be irrelevant. Exact text matching does not establish that a field interpretation is correct. Provider responses and LaTeX output have not been independently verified across providers. Browser drafts do not sync across devices, and provider timeouts can end a request before the browser's five-minute wait ends.
+\subsection{Responsible Use and Human Review}
+The output is an editable draft. Users should confirm unclear and missing decisions with the client before treating the brief as agreed scope. Optional model requests send project information to the configured service. Saved drafts remain in the current browser.
+
+\section{Three Named Improvements for Round 3}
+The Round 1 commitments continue with the following work. Each item extends the current implementation.
+\subsection{Deterministic Citation Span Verifier}
+Extend exact substring verification to exported citations and provide a review report for invalid or overlapping spans. Users can trace evidence from the brief to the exported source appendix. Target 100\% exact verified quotes and zero fabricated citations on a held-out corpus.
+\subsection{Hybrid Vague-Term Linter \& Domain Templates}
+Add domain-specific field relevance and vague-term rules for Website, Web App, Design and Content requests. Users see fewer irrelevant gaps and clearer requests for clarification. Target at least 85\% vague-term recall on an independently annotated held-out corpus.
+\subsection{Impact-Ranked Questions \& Copy Presets}
+Rank unresolved decisions by scope, cost and timeline risk, explain rankings and deduplicate related questions before presenting the top five to seven in Email, Chat and Markdown. Evaluate ranking against reviewer labels and verify each copy format.
+\section{Development Plan and Contribution}
+\subsection{Next Steps}
+Collect a licensed set of requests, annotate fields and evidence, and compare the three improvements against the current build. Record remaining limitations and demonstrate the final workflow in Round 3.
+\subsection{Individual Contribution}
+Bhoodev Meena is the solo participant responsible for planning, implementation, interface, evaluation and documentation. AI assistance and external libraries were used in development. Optional model services are described in the product setup.
+
+\section{References}
+\footnotesize
+\begin{enumerate}[itemsep=1.2pt, topsep=2pt]
+  \item Project Management Institute (PMI). (2014). \textit{Pulse of the Profession In-Depth Report: Requirements Management} ($n = 2{,}066$). \texttt{pmi.org}
+  \item Project Management Institute (PMI). (2018). \textit{Pulse of the Profession: Success in Disruptive Times} ($n = 5{,}402$). \texttt{pmi.org}
+  \item BetterBriefs \& Flood + Partners. (2021). \textit{The BetterBriefs Global Report} ($n = 1{,}731$, 70 countries). IPA EffWorks. \texttt{betterbriefs.com}
+  \item Ignition. (2025). \textit{2025 Agency Pricing and Cash Flow Report} ($n = 273$ U.S.\ agencies). \texttt{ignitionapp.com}
+  \item The Standish Group. (1994--2020). \textit{CHAOS Report} longitudinal software project outcomes.
+  \item McKinsey \& Company / University of Oxford. \textit{Delivering Large-Scale IT Projects on Time, on Budget, and on Value}.
+  \item Upwork Research Institute. (2023). \textit{Freelance Forward 2023} (10th Annual Study). \texttt{upwork.com}
+  \item Boehm, B., \& Basili, V. R. (2001). Software Defect Reduction Top 10 List. \textit{IEEE Computer}, 34(1), 135--137.
+  \item NIST / RTI. (2002). \textit{The Economic Impacts of Inadequate Infrastructure for Software Testing} (Planning Report 02-3). \texttt{nist.gov}
+  \item ISO/IEC/IEEE 29148. \textit{Systems and Software Engineering --- Requirements Engineering}. \texttt{ieee.org}
+  \item Berry, D. M., \& Kamsties, E. (2004). Ambiguity in Requirements Specification. In \textit{Perspectives on Software Requirements}.
+  \item Su \& Cardie, C. (2025/2026 preprint). \textit{Knowing but Not Showing: LLMs Recognize Ambiguity but Rarely Ask Clarifying Questions}. Cornell University / arXiv.
+  \item Wu, J. J. W., \& Fard, F. H. (2024). \textit{HumanEvalComm: Benchmarking the Communication Competence of Code Generation for LLMs and LLM Agent}. arXiv.
+  \item SIGIR 2025. \textit{Clarifying Ambiguities: on the Role of Ambiguity Types in Prompting Methods for Clarification Generation} (AT-CoT).
+\end{enumerate}
+
+\end{document}

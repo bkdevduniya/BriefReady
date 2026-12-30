@@ -1,0 +1,91 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,xcolor,enumitem,fancyhdr,hyperref}
+\definecolor{accent}{HTML}{245C43}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={BriefReady Round 2 Project Update},pdfauthor={Bhoodev Meena}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textbf{BriefReady} \quad Round 2: The Build}
+\fancyhead[R]{Eklavaya06}
+\fancyfoot[L]{Project update}
+\fancyfoot[R]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist[itemize]{itemsep=3pt,topsep=3pt,leftmargin=1.5em}
+\setlist[enumerate]{itemsep=5pt,topsep=3pt,leftmargin=1.7em}
+\begin{document}
+{\small\bfseries\color{accent} ROUND 2 / THE BUILD}\par
+{\Huge\bfseries BriefReady}\par
+{\large Updated project plan and build report}\par
+\textbf{Team:} Eklavaya06 \quad \textbf{Solo participant:} Bhoodev Meena\par
+\textbf{Project:} \url{https://brief-ready-seven-theta.vercel.app/}\par
+\textbf{Repository:} \url{https://github.com/bkdevduniya/BriefReady}\par
+\section*{Problem and intended users}
+Freelancers and small teams receive project requests through chat or email that leave scope, ownership, deadlines and acceptance criteria unclear. A request such as \textit{Build a modern website quickly} names a deliverable but leaves the meaning of modern and quickly unresolved. Guessing can create conflicting expectations and rework.
+\section*{Solution and scope}
+BriefReady turns one pasted client request into an editable draft brief. It groups requirement fields, labels them Confirmed, Unclear or Missing, and links evidence to the original wording. Users review the draft and copy questions to clarify open decisions with the client.
+The core review runs in the browser. Accounts, messaging integrations, billing, automated contracts and project management are outside the current scope. Optional model calls support question generation and customized LaTeX export.
+\section*{User workflow}
+\begin{enumerate}
+\item Paste the original request and review it.
+\item Inspect grouped fields, statuses and vague terms. Select a citation to highlight the corresponding source passage.
+\item Edit values and statuses, then review or generate client questions.
+\item Copy questions or export the brief. Reopen saved drafts in the same browser.
+\end{enumerate}
+
+\newpage
+\section*{The list of features you completed}
+\begin{itemize}
+\item Paste a client request and generate a local, editable project brief.
+\item Review requirement fields grouped by category with Confirmed, Unclear and Missing statuses.
+\item Follow a field citation to highlight its exact passage in the original request.
+\item Identify vague terms and inspect open decisions in the brief.
+\item Generate impact-ranked client questions and edit them before copying.
+\item Copy client questions using Markdown, Email or Chat presets.
+\item Save and reopen briefs in the current browser.
+\item Export briefs as Markdown, TXT, PDF through print, or compiler-specific LaTeX.
+\item Optionally generate customized LaTeX and client questions through a configured LLM endpoint.
+\item Use guided tours for request entry, review, citations, export and endpoint setup.
+\end{itemize}
+\section*{Technology and implementation details}
+Next.js, React and TypeScript provide the interface and application routes. The local analyzer uses a JSON requirement checklist, phrase rules and a vague-term list. Source offsets identify matching text; Zod defines the analysis schema. Browser localStorage holds saved briefs and endpoint URLs.
+The default LaTeX exporter generates a document locally for pdfLaTeX, XeLaTeX or LuaLaTeX. A separate Node.js service handles optional question and LaTeX requests using Ollama, Anthropic, Gemini or OpenAI-compatible APIs. The service holds provider configuration. The UI checks returned question IDs against unresolved fields and keeps the questions editable. Generation dialogs show elapsed time and stop waiting after five minutes.
+\section*{Architecture}
+The browser handles request analysis and review. When the user requests model output, it sends the request, current brief, fields and task instructions to the configured endpoint. The endpoint calls the selected provider and returns the result to the UI. The initial review and default export work without that endpoint.
+
+\newpage
+\section*{What changed from your original proposal, and why?}
+\begin{itemize}
+\item The Round 1 plan included optional cloud extraction. The build performs extraction locally and reserves model calls for questions and customized LaTeX. This makes the first review available without provider setup.
+\item The plan described no storage of pasted requests. Saved drafts now use browser localStorage so users can reopen them. Storage stays in that browser.
+\item The proposed Tailwind styling was replaced with CSS and Lucide icons. The interface includes contextual tours and a split brief and source view.
+\end{itemize}
+\section*{What does NOT work yet?}
+\begin{itemize}
+\item Extraction uses English-oriented rules. Domain-specific filtering is incomplete, so some missing fields may be irrelevant.
+\item Citation matching establishes that text exists in the request. It does not establish that the interpretation is correct.
+\item The recorded benchmark uses 10 authored synthetic requests. Independent real-client annotations and the planned interview study are not available in the current evidence.
+\item Hosted provider responses and generated LaTeX have not been independently verified across providers. Server and provider timeouts can end a request before the UI timeout.
+\item Saved drafts do not sync across devices or browsers.
+\end{itemize}
+\section*{Evidence and contribution}
+The recorded synthetic smoke run found 27 of 31 expected phrase assertions and verified all returned evidence spans against their source text. This measures fixture behavior and exactness, not real-world extraction accuracy.
+Bhoodev Meena is the solo participant responsible for product planning, implementation, interface, evaluation and documentation. AI assistance and external libraries are used in development; optional model services are disclosed in the product setup.
+
+\newpage
+\section*{Your Three Improvements for Round 3}
+The following commitments extend the three improvements named in Round 1. Each specifies a user benefit and a way to assess delivery.
+\section*{Improvement 1}
+\textbf{Deterministic Citation Span Verifier.}
+Extend exact substring verification to every exported citation and add a review report for invalid or overlapping spans. Users can trace evidence from the brief and exported source appendix. Target 100\% exact verified quotes and zero fabricated citations on the held-out corpus.
+\section*{Improvement 2}
+\textbf{Hybrid Vague-Term Linter \& Domain Templates.}
+Add domain-specific field relevance and vague-term rules for Website, Web App, Design and Content requests. Users see fewer irrelevant gaps and clearer requests for clarification. Target at least 85\% vague-term recall on an independently annotated held-out corpus.
+\section*{Improvement 3}
+\textbf{Impact-Ranked Questions \& Copy Presets.}
+Rank unresolved decisions by scope, cost and timeline risk, explain each ranking, and deduplicate related questions before offering the top five to seven in Email, Chat and Markdown. Users can send the most consequential questions first. Evaluate ranking against reviewer labels and verify all three copy formats.
+\section*{Round 3 validation}
+Prepare a licensed, independently reviewed set of requests with field, evidence and priority labels. Report results separately from the synthetic smoke run. Record remaining limitations and demonstrate the completed workflow with the final deployed product.
+\end{document}

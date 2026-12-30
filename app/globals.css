@@ -28,3 +28,8 @@
 .generation-time{margin:18px 0 10px;color:#316d4c;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
 .generation-time span{font-size:12px;font-weight:500;color:#657369}
 .generation-wait progress{width:100%;height:8px;accent-color:#39805a}
+.endpoint-preset{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;margin:12px 0;border:1px solid #d6e6d9;border-radius:8px;background:#f3f8f3}
+.endpoint-preset b{font-size:13px;color:#285c40}
+.endpoint-preset p{margin:3px 0 0;font-size:11px;line-height:1.5;color:#657369}
+.endpoint-preset button{flex-shrink:0}
+@media(max-width:520px){.endpoint-preset{align-items:flex-start;flex-direction:column}}
