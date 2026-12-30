@@ -132,7 +132,7 @@ function parseJsonText(value) {
   }
 }
 
-async function callProvider(systemPrompt, payload) {
+async function callModel(systemPrompt, payload) {
   const headers = { 'Content-Type': 'application/json', Accept: 'application/json' };
   let url;
   let requestBody;
