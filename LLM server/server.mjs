@@ -153,9 +153,17 @@ async function callProvider(systemPrompt, payload, output = 'json') {
     url = `${config.providerBaseUrl}/v1/messages`;
     headers['x-api-key'] = config.providerApiKey;
     headers['anthropic-version'] = '2023-06-01';
+    if (!config.providerModel || !config.providerApiKey) throw Object.assign(new Error('Set LLM_MODEL and ANTHROPIC_API_KEY or LLM_API_KEY.'), { statusCode: 503 });
+    // Messages requires max_tokens. Use the model's published maximum.
+    const modelResponse = await fetch(`${config.providerBaseUrl}/v1/models/${encodeURIComponent(config.providerModel)}`, {
+      headers, signal: AbortSignal.timeout(config.timeoutMs),
+    });
+    if (!modelResponse.ok) throw Object.assign(new Error(`Could not retrieve Anthropic model limits (HTTP ${modelResponse.status}).`), { statusCode: 502 });
+    const model = await modelResponse.json();
+    if (!Number.isSafeInteger(model.max_tokens) || model.max_tokens < 1) throw Object.assign(new Error('Anthropic did not provide the model maximum output tokens.'), { statusCode: 502 });
     requestBody = {
       model: config.providerModel,
-      max_tokens: Number(process.env.LLM_MAX_TOKENS || 8192),
+      max_tokens: model.max_tokens,
       temperature: 0.1,
       system: systemPrompt,
       messages: [{ role: 'user', content: JSON.stringify(payload) }],
@@ -166,7 +174,7 @@ async function callProvider(systemPrompt, payload, output = 'json') {
     requestBody = {
       systemInstruction: { parts: [{ text: systemPrompt }] },
       contents: [{ role: 'user', parts: [{ text: JSON.stringify(payload) }] }],
-      generationConfig: { temperature: 0.1, maxOutputTokens: Number(process.env.LLM_MAX_TOKENS || 8192), responseMimeType: output === 'json' ? 'application/json' : 'text/plain' },
+      generationConfig: { temperature: 0.1, responseMimeType: output === 'json' ? 'application/json' : 'text/plain' },
     };
   } else {
     if (!providerDefaults[config.provider] && !process.env.LLM_BASE_URL) {
