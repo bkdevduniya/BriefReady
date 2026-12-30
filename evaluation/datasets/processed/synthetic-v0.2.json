@@ -1,0 +1,111 @@
+{
+  "dataset": "briefready-smoke",
+  "version": "0.2.0",
+  "purpose": "Synthetic deterministic regression and pipeline smoke checks; not a representative quality benchmark.",
+  "license": "CC0-1.0 (new synthetic examples)",
+  "examples": [
+    {
+      "id": "SYN-001",
+      "domain": "website",
+      "text": "Build a modern bakery website with a menu and contact details ASAP.",
+      "expected_terms": [
+        "website",
+        "menu",
+        "contact details",
+        "modern",
+        "ASAP"
+      ]
+    },
+    {
+      "id": "SYN-002",
+      "domain": "ecommerce",
+      "text": "Create a Shopify store with checkout for handmade candles. Launch next month.",
+      "expected_terms": [
+        "Shopify",
+        "checkout",
+        "next month"
+      ]
+    },
+    {
+      "id": "SYN-003",
+      "domain": "mobile",
+      "text": "We need an iOS and Android mobile app for event bookings.",
+      "expected_terms": [
+        "iOS",
+        "Android",
+        "mobile app",
+        "bookings"
+      ]
+    },
+    {
+      "id": "SYN-004",
+      "domain": "design",
+      "text": "Design a simple product wireframe and deliver the Figma file.",
+      "expected_terms": [
+        "simple",
+        "wireframe",
+        "Figma"
+      ]
+    },
+    {
+      "id": "SYN-005",
+      "domain": "content",
+      "text": "Write five blog articles for our launch campaign by 2027-03-15.",
+      "expected_terms": [
+        "blog",
+        "2027-03-15"
+      ]
+    },
+    {
+      "id": "SYN-006",
+      "domain": "automation",
+      "text": "Automate invoice reminders using Zapier and our CRM.",
+      "expected_terms": [
+        "Automate",
+        "Zapier"
+      ]
+    },
+    {
+      "id": "SYN-007",
+      "domain": "website",
+      "text": "Build a professional portfolio website. I will provide the copy.",
+      "expected_terms": [
+        "website",
+        "I will provide the copy"
+      ]
+    },
+    {
+      "id": "SYN-008",
+      "domain": "web application",
+      "text": "Create a secure dashboard with login and user accounts.",
+      "expected_terms": [
+        "dashboard",
+        "login",
+        "user accounts",
+        "secure"
+      ]
+    },
+    {
+      "id": "SYN-009",
+      "domain": "generic",
+      "text": "Please improve our internal process for the team.",
+      "expected_terms": [
+        "improve"
+      ]
+    },
+    {
+      "id": "SYN-010",
+      "domain": "website",
+      "text": "Make a fast site for our studio with our services and phone number. Budget is $5,000.",
+      "expected_terms": [
+        "site",
+        "services",
+        "phone number",
+        "Budget is $5,000",
+        "fast"
+      ]
+    }
+  ],
+  "prepared_count": 10,
+  "preparation": "UTF-8 JSON validation; no normalization of source text; duplicates checked by ID."
+}

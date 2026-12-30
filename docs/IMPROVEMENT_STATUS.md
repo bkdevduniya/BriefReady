@@ -1,0 +1,5 @@
+# Three named improvements: delivery status
+
+1. **Deterministic Citation Span Verifier — implemented.** Every cited source span is checked against original text and clickable from its requirement field. The last synthetic run verified 31/31 spans. Repeated identical quotations are deduplicated per field.
+2. **Vague-Term Linter and Domain Templates — implemented in part.** Vague-term checks and the JSON-backed 26-field checklist are integrated. The 87.1% expected-phrase smoke recall is against authored phrases, not independent annotations; the ≥85% target on a real reviewed test corpus is not verified. Field relevance is not yet filtered with a domain-specific matrix.
+3. **Impact-Ranked Questions and Copy Presets — workflow implemented.** Local questions are impact-ranked and capped at seven; configured OpenAI output is capped at five and filtered to unresolved IDs. Markdown, email, and chat copy presets are available. Live model performance remains untested until a server key and model are configured.
